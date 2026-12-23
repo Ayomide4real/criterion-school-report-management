@@ -1,0 +1,1466 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Criterion School Report Management</title><link rel="stylesheet" href="CSS/style.css"><style>
+#appShell{display:none}.spa-page[hidden]{display:none!important}.spa-page{min-width:0}.spa-shell{display:flex;min-height:100vh}.spa-shell .sidebar{flex-shrink:0}.spa-shell .dashboard-main,.spa-shell .main-content{flex:1;min-width:0}.spa-shell .sidebar-nav a{text-decoration:none}.spa-shell .sidebar-nav a.active{background:#f2c21a;color:#06451f}@media(max-width:768px){.spa-shell{flex-direction:column}.spa-shell .sidebar{width:100%;min-width:0}}
+</style></head><body><div class="login-container">
+<div class="school-header">
+<h1>Criterion Amazing College</h1>
+<p>School Report Management System</p>
+</div>
+<div class="login-card">
+<h2>Staff Login</h2>
+<p>Sign in to manage student reports.</p>
+<form id="loginForm">
+<label for="email">Email Address</label>
+<input id="email" placeholder="Enter your email" required="" type="email"/>
+<label for="password">Password</label>
+
+<div class="password-field">
+    <input
+        id="password"
+        placeholder="Enter your password"
+        required
+        type="password"
+    >
+
+    <button
+        type="button"
+        id="togglePassword"
+        class="password-toggle"
+        aria-label="Show password">
+        <span id="passwordToggleIcon">👁</span>
+    </button>
+</div>
+<button id="loginButton" type="submit">
+    Sign In
+</button>
+
+<!-- Login Progress Indicator -->
+<div id="loginProgress" class="login-progress" hidden>
+    <div class="login-progress-info">
+        <span id="loginProgressText">Authenticating your account...</span>
+        <span class="login-spinner"></span>
+    </div>
+    
+    <div class="login-progress-track">
+        <div class="login-progress-bar"></div>
+    </div>
+    
+    <small>Please wait while we securely verify your details.</small>
+</div>
+
+<p id="loginMessage"></p>
+</form>
+</div>
+<footer>
+<p>© Criterion Amazing College</p>
+</footer>
+</div><div id="appShell"><div class="spa-shell"><aside class="sidebar" id="appSidebar"><div class="school-brand">
+    <img src="assets/school-logo.png" alt="Criterion Amazing College Logo">
+    
+    <h2>Criterion Amazing College</h2>
+    
+    <p>...Knowledge, Character, Excellence</p>
+</div>
+
+<
+<nav class="sidebar-nav">
+
+    <!-- ADMIN DASHBOARD -->
+    <a href="#dashboard"
+       data-page-link="dashboard"
+       data-role="admin"
+       class="active">
+       Dashboard
+    </a>
+
+    <!-- ACADEMIC MANAGEMENT -->
+    <details class="nav-group" data-role="admin">
+        <summary>Academic Management</summary>
+
+        <a href="#terms" data-page-link="terms" data-role="admin">
+            Academic Terms
+        </a>
+
+        <a href="#classes" data-page-link="classes" data-role="admin">
+            Class Management
+        </a>
+
+        <a href="#subjects" data-page-link="subjects" data-role="admin">
+            Subject Management
+        </a>
+
+        <a href="#class-subjects" data-page-link="class-subjects" data-role="admin">
+            Class Subjects
+        </a>
+    </details>
+
+    <!-- PEOPLE MANAGEMENT -->
+    <details class="nav-group" data-role="admin">
+        <summary>People Management</summary>
+
+        <a href="#students" data-page-link="students" data-role="admin">
+            Student Management
+        </a>
+
+        <a href="#teachers" data-page-link="teachers" data-role="admin">
+            Teacher Management
+        </a>
+
+        <a href="#teacher-assignments" data-page-link="teacher-assignments" data-role="admin">
+            Teacher Assignments
+        </a>
+    </details>
+
+    <!-- RESULTS MANAGEMENT -->
+    <details class="nav-group" data-role="admin">
+        <summary>Results Management</summary>
+
+        <a href="#submissions" data-page-link="submissions" data-role="admin">
+            Report Submissions
+        </a>
+
+        <a href="#approvals" data-page-link="approvals" data-role="admin">
+            Report Approval
+        </a>
+
+        <a href="#reports" data-page-link="reports" data-role="admin">
+            Generate Reports
+        </a>
+
+        <a href="#report-comments" data-page-link="report-comments" data-role="admin">
+            Report Comments
+        </a>
+    </details>
+
+    <!-- PARENT MANAGEMENT -->
+    <details class="nav-group" data-role="admin">
+        <summary>Parent Management</summary>
+
+        <a href="#parent-access" data-page-link="parent-access" data-role="admin">
+            Parent Access Codes
+        </a>
+    </details>
+        <!-- AUDIT LOG -->
+    <a href="#audit-logs"
+       data-page-link="audit-logs"
+       data-role="admin">
+       Audit Log
+    </a>
+    <!-- TEACHER NAVIGATION -->
+    <a href="#teacher-dashboard"
+       data-page-link="teacher-dashboard"
+       data-role="class_teacher"
+       hidden>
+       My Dashboard
+    </a>
+
+    <a href="#result-entry"
+       data-page-link="result-entry"
+       data-role="class_teacher"
+       hidden>
+       Enter Student Results
+    </a>
+
+    <a href="#report-comments"
+       data-page-link="report-comments"
+       data-role="class_teacher"
+       hidden>
+       Report Comments
+    </a>
+
+</nav>
+
+<button id="logoutButton" class="logout-button">Sign Out</button>
+</aside>
+
+<button
+    type="button"
+    class="menu-toggle sidebar-toggle mobile-global-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="appSidebar">
+    <span class="menu-icon">☰</span>
+</button>
+
+<main class="dashboard-main spa-page" data-page="dashboard">
+
+
+<header class="dashboard-header institutional-header">
+    <div class="header-brand">
+      
+<button
+    type="button"
+    class="menu-toggle sidebar-toggle"
+    aria-label="Toggle navigation"
+    aria-expanded="true"
+    aria-controls="appSidebar">
+    <span class="menu-icon">☰</span>
+</button>
+
+
+        <div>
+            <h1>Criterion Amazing College</h1>
+            <p>School Report Management System</p>
+        </div>
+    </div>
+
+    <div class="header-user">
+        <button type="button" class="notification-button" aria-label="Notifications">
+            ♧
+        </button>
+
+        <div class="user-avatar">AA</div>
+
+        <div class="admin-info">
+            <span id="adminName">Loading...</span>
+            <small>Administrator</small>
+        </div>
+    </div>
+</header>
+
+<section class="welcome-section">
+<h2>Welcome back, <span id="welcomeName">Admin</span></h2>
+<p>Manage academic records and student reports.</p>
+</section>
+<section class="dashboard-cards">
+<div class="dashboard-card">
+<h3>Academic Terms</h3>
+<p class="card-number" id="termsCount">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Students</h3>
+<p class="card-number" id="studentsCount">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Classes</h3>
+<p class="card-number" id="classesCount">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Subjects</h3>
+<p class="card-number" id="subjectsCount">0</p>
+</div>
+</section>
+
+<section class="admin-dashboard-bottom">
+
+<div class="dashboard-panel recent-activities-panel">
+
+    <div class="panel-heading">
+        <h2>Recent Activities</h2>
+        <a href="#submissions" data-page-link="submissions">View All →</a>
+    </div>
+
+    <div id="recentActivitiesList" class="recent-activities-list">
+        <p class="activity-empty">Loading recent activities...</p>
+    </div>
+
+</div>
+
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <h2>School Management</h2>
+            <span>Overview</span>
+        </div>
+
+        <p class="panel-description">
+            Manage your school's academic activities and student records
+            from one central dashboard.
+        </p>
+
+        <div class="management-links">
+            <a href="#students" data-page-link="students">
+                <span>👨‍🎓</span>
+                <div>
+                    <strong>Student Records</strong>
+                    <small>Manage student information</small>
+                </div>
+                <b>→</b>
+            </a>
+
+            <a href="#teachers" data-page-link="teachers">
+                <span>👩‍🏫</span>
+                <div>
+                    <strong>Teacher Management</strong>
+                    <small>Manage school teachers</small>
+                </div>
+                <b>→</b>
+            </a>
+
+            <a href="#terms" data-page-link="terms">
+                <span>📅</span>
+                <div>
+                    <strong>Academic Sessions</strong>
+                    <small>Manage terms and sessions</small>
+                </div>
+                <b>→</b>
+            </a>
+
+            <a href="#approvals" data-page-link="approvals">
+                <span>📋</span>
+                <div>
+                    <strong>Result Approval</strong>
+                    <small>Review submitted results</small>
+                </div>
+                <b>→</b>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard-panel quick-actions-panel">
+        <div class="panel-heading">
+            <h2>Quick Actions</h2>
+        </div>
+
+        <div class="quick-action-grid">
+
+            <a href="#students" data-page-link="students">
+                <span>➕</span>
+                <strong>Add Student</strong>
+            </a>
+
+            <a href="#result-entry" data-page-link="result-entry">
+                <span>📝</span>
+                <strong>Enter Results</strong>
+            </a>
+
+            <a href="#reports" data-page-link="reports">
+                <span>🖨️</span>
+                <strong>Generate Reports</strong>
+            </a>
+
+            <a href="#teachers" data-page-link="teachers">
+                <span>👥</span>
+                <strong>Manage Teachers</strong>
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+</main>
+<main class="dashboard-main spa-page teacher-dashboard-page"
+      data-page="teacher-dashboard"
+      hidden="hidden">
+
+    <!-- TEACHER TOP HEADER -->
+    <header class="dashboard-header institutional-header teacher-header">
+
+        <div class="header-brand">
+  <button
+    type="button"
+    class="menu-toggle sidebar-toggle"
+    aria-label="Toggle navigation"
+    aria-expanded="true"
+    aria-controls="appSidebar">
+    <span class="menu-icon">☰</span>
+</button>
+
+            <div>
+                <h1>Criterion Amazing College</h1>
+                <p>Teacher Portal</p>
+            </div>
+        </div>
+
+        <div class="header-user">
+            <div class="user-avatar teacher-avatar">T</div>
+
+            <div class="admin-info">
+                <span id="teacherDisplayName">Loading...</span>
+                <small id="teacherRoleLabel">Teacher</small>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- TEACHER WELCOME BANNER -->
+    <section class="welcome-section teacher-welcome-section">
+
+        <h2>
+            Welcome, <span id="teacherWelcomeName">Teacher</span>!
+        </h2>
+
+        <p>Together, we achieve more.</p>
+
+    </section>
+
+    <!-- TEACHER STATISTICS -->
+    <section class="dashboard-cards teacher-stat-cards">
+
+        <div class="dashboard-card teacher-stat-card">
+            <h3>Your Classes</h3>
+            <p class="card-number" id="teacherClassesCount">—</p>
+        </div>
+
+        <div class="dashboard-card teacher-stat-card">
+            <h3>Pending</h3>
+            <p class="card-number" id="teacherPendingCount">—</p>
+        </div>
+
+        <div class="dashboard-card teacher-stat-card">
+            <h3>Submitted</h3>
+            <p class="card-number" id="teacherSubmittedCount">—</p>
+        </div>
+
+        <div class="dashboard-card teacher-stat-card">
+            <h3>This Term</h3>
+            <p class="card-number" id="teacherCompletionCount">—</p>
+        </div>
+
+    </section>
+
+    <!-- TEACHER ASSIGNMENTS -->
+    <section class="teacher-dashboard-bottom">
+
+        <div class="dashboard-panel teacher-assignment-panel">
+
+            <div class="panel-heading">
+                <h2>Your Class Assignments</h2>
+                <span>Teaching Overview</span>
+            </div>
+
+            <p id="teacherDashboardMessage">
+                Loading your assignments...
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assignment Type</th>
+                            <th>Class</th>
+                            <th>Subject</th>
+                            <th>Academic Term</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="teacherAssignmentsBody">
+                        <tr>
+                            <td colspan="4">Loading assignments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="dashboard-panel teacher-quick-links">
+
+            <div class="panel-heading">
+                <h2>Quick Links</h2>
+            </div>
+
+            <div class="teacher-link-list">
+
+                <a href="#result-entry"
+                   data-page-link="result-entry">
+                    <span>📝</span>
+                    <strong>Enter Student Results</strong>
+                    <b>→</b>
+                </a>
+
+                <a href="#report-comments"
+                   data-page-link="report-comments">
+                    <span>💬</span>
+                    <strong>Report Comments</strong>
+                    <b>→</b>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- TEACHER RESULT ENTRY PAGE -->
+<main class="dashboard-main spa-page"
+      data-page="result-entry"
+      hidden>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Student Result Entry</h1>
+            <p>Enter and manage student assessment scores.</p>
+        </div>
+    </header>
+
+    <section class="dashboard-content">
+
+        <h2>Select Class and Subject</h2>
+
+        <form id="resultSelectionForm">
+
+            <label for="resultClass">
+                Select Class
+            </label>
+
+            <select id="resultClass" required>
+                <option value="">Select your assigned class</option>
+            </select>
+
+            <label for="resultTerm">
+                Academic Term
+            </label>
+
+            <select id="resultTerm" required>
+                <option value="">Select academic term</option>
+            </select>
+
+            <label for="resultSubject">
+                Subject
+            </label>
+
+            <select id="resultSubject" required>
+                <option value="">Select subject</option>
+            </select>
+
+            <button type="submit" id="loadStudentsButton">
+                Load Students
+            </button>
+
+            <p id="resultSelectionMessage"></p>
+
+        </form>
+
+    </section>
+
+    <section class="dashboard-content">
+
+        <h2>Enter Student Scores</h2>
+
+        <p id="resultEntryInformation">
+            Select your class, academic term and subject first.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Admission Number</th>
+                        <th>Student Name</th>
+                        <th>First CA (10)</th>
+                        <th>Second CA (10)</th>
+                        <th>Note & Attendance (20)</th>
+                        <th>Examination (60)</th>
+                        <th>Total (100)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultStudentsTable">
+
+                    <tr>
+                        <td colspan="7">
+                            No students loaded.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="resultSaveMessage"></p>
+
+        <button type="button" id="saveResultsButton" disabled>
+            Save Draft Results
+        </button>
+
+        <button type="button" id="submitResultsButton" disabled>
+            Submit Results for Approval
+        </button>
+
+    </section>
+
+</main>
+<!-- END TEACHER RESULT ENTRY PAGE -->
+
+<main class="dashboard-main spa-page" data-page="terms" hidden="hidden">
+<header class="dashboard-header">
+<div>
+<h1>Academic Terms</h1>
+<p>Manage school academic sessions and terms.</p>
+</div>
+</header>
+<section class="dashboard-content">
+<h2>Add Academic Term</h2>
+<form id="termForm">
+<label for="academicYear">Academic Year</label>
+<input id="academicYear" placeholder="2026/2027" required="" type="text"/>
+<label for="termName">Term</label>
+<select id="termName" required="">
+<option value="">Select term</option>
+<option value="First Term">First Term</option>
+<option value="Second Term">Second Term</option>
+<option value="Third Term">Third Term</option>
+</select>
+<label for="startDate">Start Date</label>
+<input id="startDate" required="" type="date"/>
+<label for="endDate">End Date</label>
+<input id="endDate" required="" type="date"/>
+<label for="termStatus">Status</label>
+<select id="termStatus" required="">
+<option value="draft">Draft</option>
+<option value="active">Active</option>
+<option value="closed">Closed</option>
+</select>
+<button id="saveTermButton" type="submit">
+            Save Academic Term
+          </button>
+<p id="termMessage"></p>
+</form>
+</section>
+<section class="dashboard-content">
+<h2>Existing Academic Terms</h2>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Academic Year</th>
+<th>Term</th>
+<th>Start Date</th>
+<th>End Date</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="termsTableBody">
+<tr>
+<td colspan="6">Loading academic terms...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- EDIT ACADEMIC TERM FORM -->
+<section class="dashboard-content" id="editTermSection" style="display: none;">
+<h2>Edit Academic Term</h2>
+<form id="editTermForm">
+<input id="editTermId" type="hidden"/>
+<label for="editAcademicYear">Academic Year</label>
+<input id="editAcademicYear" placeholder="2026/2027" required="" type="text"/>
+<label for="editTermName">Term</label>
+<select id="editTermName" required="">
+<option value="First Term">First Term</option>
+<option value="Second Term">Second Term</option>
+<option value="Third Term">Third Term</option>
+</select>
+<label for="editStartDate">Start Date</label>
+<input id="editStartDate" required="" type="date"/>
+<label for="editEndDate">End Date</label>
+<input id="editEndDate" required="" type="date"/>
+<label for="editTermStatus">Status</label>
+<select id="editTermStatus" required="">
+<option value="draft">Draft</option>
+<option value="active">Active</option>
+<option value="closed">Closed</option>
+</select>
+<button id="updateTermButton" type="submit">
+      Update Academic Term
+    </button>
+<button id="cancelEditButton" type="button">
+      Cancel
+    </button>
+<p id="editTermMessage"></p>
+</form>
+</section>
+</main><main class="dashboard-main spa-page" data-page="classes" hidden="hidden">
+<header class="dashboard-header">
+<div>
+<h1>Class Management</h1>
+<p>Manage classes across all school sections.</p>
+</div>
+</header>
+<!-- ADD CLASS -->
+<section class="dashboard-content">
+<h2>Add New Class</h2>
+<form id="classForm">
+<label for="className">Class Name</label>
+<input id="className" placeholder="Example: Primary 1" required="" type="text"/>
+<label for="classSection">School Section</label>
+<select id="classSection" required="">
+<option value="">Select school section</option>
+<option value="Nursery">Nursery</option>
+<option value="Primary">Primary</option>
+<option value="Secondary">Secondary</option>
+</select>
+<button id="saveClassButton" type="submit">
+            Save Class
+          </button>
+<p id="classMessage"></p>
+</form>
+</section>
+<!-- EXISTING CLASSES -->
+<section class="dashboard-content">
+<h2>Registered Classes</h2>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Class Name</th>
+<th>School Section</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="classesTableBody">
+<tr>
+<td colspan="3">Loading classes...</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- EDIT CLASS FORM -->
+<div id="editClassSection" style="display: none;">
+<h2>Edit Class</h2>
+<form id="editClassForm">
+<input id="editClassId" type="hidden"/>
+<label for="editClassName">Class Name</label>
+<input id="editClassName" required="" type="text"/>
+<label for="editClassSectionName">School Section</label>
+<select id="editClassSectionName" required="">
+<option value="">Select Section</option>
+<option value="Nursery">Nursery</option>
+<option value="Primary">Primary</option>
+<option value="Secondary">Secondary</option>
+</select>
+<button id="updateClassButton" type="submit">
+      Update Class
+    </button>
+<button id="cancelClassEditButton" type="button">
+      Cancel
+    </button>
+<p id="editClassMessage"></p>
+</form>
+</div>
+</section>
+</main><main class="dashboard-main spa-page" data-page="subjects" hidden="hidden">
+<header class="dashboard-header">
+<div>
+<h1>Subject Management</h1>
+<p>Register and manage school subjects.</p>
+</div>
+</header>
+<section class="dashboard-content">
+<h2>Register New Subject</h2>
+<div class="class-form">
+<form id="subjectForm">
+<label for="subjectName">Subject Name</label>
+<input id="subjectName" placeholder="Enter subject name" required="" type="text"/>
+<button id="saveSubjectButton" type="submit">
+            Save Subject
+          </button>
+<p id="subjectMessage"></p>
+</form>
+</div>
+<h2>Registered Subjects</h2>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Subject Name</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="subjectsTableBody">
+<tr>
+<td colspan="2">Loading subjects...</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- EDIT SUBJECT FORM -->
+<div id="editSubjectSection" style="display: none;">
+<h2>Edit Subject</h2>
+<form id="editSubjectForm">
+<input id="editSubjectId" type="hidden"/>
+<label for="editSubjectName">Subject Name</label>
+<input id="editSubjectName" required="" type="text"/>
+<button id="updateSubjectButton" type="submit">
+            Update Subject
+          </button>
+<button id="cancelSubjectEditButton" type="button">
+            Cancel
+          </button>
+<p id="editSubjectMessage"></p>
+</form>
+</div>
+</section>
+</main><main class="main-content spa-page" data-page="class-subjects" hidden="hidden">
+<header class="page-header">
+<div>
+<h1>Class Subject Management</h1>
+<p>Assign subjects to their respective classes.</p>
+</div>
+</header>
+<section class="form-card">
+<h2>Assign Subject to Class</h2>
+<form id="classSubjectForm">
+<div class="form-group">
+<label for="classSelect">Select Class</label>
+<select id="classSelect" required="">
+<option value="">Loading classes...</option>
+</select>
+</div>
+<div class="form-group">
+<label for="subjectSelect">Select Subject</label>
+<select id="subjectSelect" required="">
+<option value="">Loading subjects...</option>
+</select>
+</div>
+<button id="saveClassSubjectButton" type="submit">
+          Assign Subject
+        </button>
+<p id="classSubjectMessage"></p>
+</form>
+</section>
+<section class="table-section">
+<h2>Subjects Assigned to Classes</h2>
+
+<div class="form-group class-subject-search">
+    <label for="classSubjectSearch">Search Class Subjects</label>
+    <input
+        type="search"
+        id="classSubjectSearch"
+        placeholder="Search by class, subject or section..."
+        autocomplete="off">
+</div><div class="table-container">
+<table>
+<thead>
+<tr>
+<th>S/N</th>
+<th>Class</th>
+<th>Section</th>
+<th>Subject</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="classSubjectsTableBody">
+<tr>
+<td colspan="5">Loading class subjects...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main><main class="dashboard-main spa-page" data-page="students" hidden="hidden">
+<header class="dashboard-header">
+<div>
+<h1>Student Management</h1>
+<p>Register and manage school students.</p>
+</div>
+</header>
+<section class="dashboard-content">
+<h2>Register New Student</h2>
+<div class="student-form-container">
+<form id="studentForm">
+<label for="admissionNumber">Admission Number</label>
+<input id="admissionNumber" placeholder="Enter admission number" required="" type="text"/>
+<label for="fullName">Full Name</label>
+<input id="fullName" placeholder="Enter student's full name" required="" type="text"/>
+<label for="gender">Gender</label>
+<select id="gender" required="">
+<option value="">Select Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+<label for="dateOfBirth">Date of Birth</label>
+<input id="dateOfBirth" type="date"/>
+<label for="dateAdmitted">Date Admitted</label>
+<input id="dateAdmitted" required="" type="date"/>
+<label for="studentClass">Assign Class</label>
+<select id="studentClass" required="">
+<option value="">Loading classes...</option>
+</select>
+<label for="studentStatus">Student Status</label>
+<select id="studentStatus" required="">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+<button id="saveStudentButton" type="submit">
+            Register Student
+          </button>
+<p id="studentMessage"></p>
+</form>
+</div>
+<h2>Registered Students</h2>
+<div class="student-search">
+<input id="studentSearch" placeholder="Search by name or admission number..." type="search"/>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Admission Number</th>
+<th>Full Name</th>
+<th>Gender</th>
+<th>Class</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="studentsTableBody">
+<tr>
+<td colspan="6">Loading students...</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- EDIT STUDENT FORM -->
+<div id="editStudentSection" style="display: none;">
+<h2>Edit Student</h2>
+<form id="editStudentForm">
+<input id="editStudentId" type="hidden"/>
+<label for="editAdmissionNumber">Admission Number</label>
+<input id="editAdmissionNumber" required="" type="text"/>
+<label for="editFullName">Full Name</label>
+<input id="editFullName" required="" type="text"/>
+<label for="editGender">Gender</label>
+<select id="editGender" required="">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+<label for="editDateOfBirth">Date of Birth</label>
+<input id="editDateOfBirth" type="date"/>
+<label for="editDateAdmitted">Date Admitted</label>
+<input id="editDateAdmitted" required="" type="date"/>
+<label for="editStudentClass">Assign Class</label>
+<select id="editStudentClass" required="">
+<option value="">Loading classes...</option>
+</select>
+<label for="editStudentStatus">Student Status</label>
+<select id="editStudentStatus" required="">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+<button id="updateStudentButton" type="submit">
+            Update Student
+          </button>
+<button id="cancelStudentEditButton" type="button">
+            Cancel
+          </button>
+<p id="editStudentMessage"></p>
+</form>
+</div>
+</section>
+</main><main class="main-content spa-page" data-page="teachers" hidden="hidden">
+<header class="page-header">
+<div>
+<h1>Teacher Management</h1>
+<p>Create and manage school teacher accounts.</p>
+</div>
+</header>
+<section class="form-card">
+<h2>Register New Teacher</h2>
+<form id="teacherForm">
+<div class="form-group">
+<label for="teacherName">Full Name</label>
+<input id="teacherName" placeholder="Enter teacher's full name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="teacherEmail">Email Address</label>
+<input id="teacherEmail" placeholder="Enter teacher's email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="teacherPassword">Temporary Password</label>
+<input id="teacherPassword" minlength="8" placeholder="Minimum 8 characters" required="" type="password"/>
+</div>
+<button id="saveTeacherButton" type="submit">
+          Create Teacher Account
+        </button>
+<p id="teacherMessage"></p>
+</form>
+</section>
+<section class="table-section">
+<h2>Registered Teachers</h2>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Full Name</th>
+<th>Email Address</th>
+<th>Role</th>
+<th>Date Created</th>
+</tr>
+</thead>
+<tbody id="teachersTableBody">
+<tr>
+<td colspan="4">Loading teachers...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+
+<main class="main-content spa-page" data-page="teacher-assignments" hidden>
+  <header class="page-header">
+    <div>
+      <h1>Teacher Assignments</h1>
+      <p>Assign teachers to classes and subjects.</p>
+    </div>
+  </header>
+
+  <!-- PRIMARY CLASS TEACHER ASSIGNMENT -->
+  <section class="form-card">
+    <h2>Primary Class Teacher Assignment</h2>
+
+    <form id="primaryAssignmentForm">
+      <div class="form-group">
+        <label for="primaryTeacher">Select Teacher</label>
+        <select id="primaryTeacher" required>
+          <option value="">Select Teacher</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="primaryClass">Select Primary Class</label>
+        <select id="primaryClass" required>
+          <option value="">Select Class</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="primaryTerm">Academic Term</label>
+        <select id="primaryTerm" required>
+          <option value="">Select Academic Term</option>
+        </select>
+      </div>
+
+      <button type="submit" id="savePrimaryAssignment">
+        Assign Class Teacher
+      </button>
+
+      <p id="primaryAssignmentMessage"></p>
+    </form>
+  </section>
+
+  <section class="table-section">
+    <h2>Primary Class Teacher Records</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Teacher</th>
+            <th>Class</th>
+            <th>Academic Term</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="primaryAssignmentsTable">
+          <tr>
+            <td colspan="4">Loading assignments...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECONDARY SUBJECT TEACHER ASSIGNMENT -->
+  <section class="form-card">
+    <h2>Secondary Subject Teacher Assignment</h2>
+
+    <form id="secondaryAssignmentForm">
+      <div class="form-group">
+        <label for="secondaryTeacher">Select Teacher</label>
+        <select id="secondaryTeacher" required>
+          <option value="">Select Teacher</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="secondaryClass">Select Secondary Class</label>
+        <select id="secondaryClass" required>
+     <option value="">Select Class</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="secondarySubject">Select Subject</label>
+        <select id="secondarySubject" required>
+          <option value="">Select Subject</option>
+        </select>
+      </div>
+
+      <button type="submit" id="saveSecondaryAssignment">
+        Assign Subject Teacher
+      </button>
+
+      <p id="secondaryAssignmentMessage"></p>
+    </form>
+  </section>
+
+  <section class="table-section">
+    <h2>Secondary Subject Teacher Records</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Teacher</th>
+            <th>Class</th>
+            <th>Subject</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="secondaryAssignmentsTable">
+          <tr>
+            <td colspan="4">Loading assignments...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+ 
+<!-- ADMIN REPORT SUBMISSIONS PAGE -->
+<main class="main-content spa-page" data-page="submissions" hidden>
+
+    <header class="page-header">
+        <div>
+            <h1>Report Submissions</h1>
+            <p>Monitor results submitted by teachers.</p>
+        </div>
+    </header>
+
+    <section class="table-section">
+        <h2>Submitted Results</h2>
+
+        <p id="submissionsMessage">
+            Loading submissions...
+        </p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Teacher</th>
+                        <th>Class</th>
+                        <th>Submission Type</th>
+                        <th>Academic Term</th>
+                        <th>Status</th>
+                        <th>Date Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="submissionsTableBody">
+                    <tr>
+                        <td colspan="7">
+                            Loading submissions...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+<!-- END ADMIN REPORT SUBMISSIONS PAGE -->
+
+
+<!-- ADMIN REPORT APPROVAL PAGE -->
+<main class="main-content spa-page" data-page="approvals" hidden>
+
+    <header class="page-header">
+        <div>
+            <h1>Report Approval</h1>
+            <p>Review, approve or return submitted student results.</p>
+        </div>
+    </header>
+
+    <section class="table-section">
+        <h2>Submission Details</h2>
+
+        <p id="approvalMessage">
+            Select a submission from Report Submissions.
+        </p>
+
+        <div id="approvalDetails"></div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Admission Number</th>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>First CA</th>
+                        <th>Second CA</th>
+                        <th>Note & Attendance</th>
+                        <th>Examination</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody id="approvalResultsTable">
+                    <tr>
+                        <td colspan="8">
+                            No submission selected.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="approvalActions" hidden>
+            <label for="adminReviewComment">
+                Administrator's Comment
+            </label>
+
+            <textarea
+                id="adminReviewComment"
+                rows="3"
+                placeholder="Enter a comment if returning results">
+            </textarea>
+
+            <button type="button" id="approveResultsButton">
+                Approve Results
+            </button>
+
+            <button type="button" id="returnResultsButton">
+                Return to Teacher
+            </button>
+        </div>
+    </section>
+
+</main>
+<!-- END ADMIN REPORT APPROVAL PAGE -->
+
+<!-- ADMIN GENERATE REPORTS PAGE -->
+<main class="main-content spa-page" data-page="reports" hidden>
+
+    <header class="page-header">
+        <div>
+            <h1>Generate Student Reports</h1>
+            <p>Calculate student aggregates and class positions.</p>
+        </div>
+    </header>
+
+    <section class="form-card">
+        <h2>Select Class and Academic Term</h2>
+
+        <form id="generateReportsForm">
+
+            <div class="form-group">
+                <label for="reportClass">Select Class</label>
+                <select id="reportClass" required>
+                    <option value="">Select Class</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reportTerm">Academic Term</label>
+                <select id="reportTerm" required>
+                    <option value="">Select Academic Term</option>
+                </select>
+            </div>
+
+            <button type="submit" id="generateReportsButton">
+                Generate Reports
+            </button>
+
+            <p id="reportsMessage"></p>
+
+        </form>
+    </section>
+
+    <section class="table-section">
+        <h2>Class Performance Summary</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Admission Number</th>
+                        <th>Student Name</th>
+                        <th>Total Aggregate</th>
+                        <th>Average</th>
+                        <th>Position</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportsTableBody">
+                    <tr>
+                        <td colspan="6">
+                            Select a class and academic term to generate reports.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section id="studentReportContainer" class="table-section" hidden>
+    <div id="studentReportContent"></div>
+</section>
+
+</main>
+<!-- END ADMIN GENERATE REPORTS PAGE -->
+<!-- REPORT COMMENTS PAGE -->
+<main class="main-content spa-page" data-page="report-comments" hidden>
+
+    <header class="page-header">
+        <div>
+            <h1>Report Comments</h1>
+            <p>Enter class teacher and principal comments for students.</p>
+        </div>
+    </header>
+
+    <section class="form-card">
+        <h2>Select Class and Academic Term</h2>
+
+        <div class="form-group">
+            <label for="commentClass">Select Class</label>
+            <select id="commentClass" required>
+                <option value="">Select Class</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="commentTerm">Academic Term</label>
+            <select id="commentTerm" required>
+                <option value="">Select Academic Term</option>
+            </select>
+        </div>
+
+        <button type="button" id="loadCommentStudents">
+            Load Students
+        </button>
+
+        <p id="reportCommentsMessage"></p>
+    </section>
+
+    <section class="table-section">
+        <h2>Student Comments</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Admission Number</th>
+                        <th>Student Name</th>
+                        <th>Class Teacher's Comment</th>
+                        <th>Principal's Comment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportCommentsTableBody">
+                    <tr>
+                        <td colspan="6">Select a class and term to load students.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+<!-- END REPORT COMMENTS PAGE -->
+
+ <!-- PARENT ACCESS CODES PAGE -->
+<main class="main-content spa-page" data-page="parent-access" hidden>
+
+    <header class="page-header">
+        <div>
+            <h1>Parent Access Codes</h1>
+            <p>Generate a unique report access code for each student.</p>
+        </div>
+    </header>
+
+    <section class="form-card">
+        <h2>Generate Student Access Code</h2>
+
+        <div class="form-group">
+            <label for="accessStudent">Select Student</label>
+            <select id="accessStudent" required>
+                <option value="">Select Student</option>
+            </select>
+        </div>
+
+        <button type="button" id="generateAccessCode">
+            Generate Access Code
+        </button>
+
+        <p id="accessCodeMessage"></p>
+
+        <div id="generatedCodeContainer" hidden>
+            <h3>Generated Access Code</h3>
+            <p id="generatedStudentName"></p>
+
+            <div class="form-group">
+                <input type="text" id="generatedAccessCode" readonly>
+            </div>
+
+            <button type="button" id="copyAccessCode">
+                Copy Access Code
+            </button>
+
+            <p>Give this code to the student's parent or guardian.</p>
+        </div>
+    </section>
+
+</main>
+<!-- END PARENT ACCESS CODES PAGE -->
+
+<!-- AUDIT LOG PAGE -->
+<main class="main-content spa-page" data-page="audit-logs" hidden>
+
+    <header class="page-header">
+        <div>
+            <h1>System Audit Log</h1>
+            <p>Track important activities and changes made in the system.</p>
+        </div>
+    </header>
+
+    <section class="form-card">
+        <h2>Activity Records</h2>
+
+        <p id="auditLogMessage">Loading activity records...</p>
+        <div class="form-group" style="max-width: 250px; margin: 15px 0;">
+    <label for="auditLogActionFilter">Filter by Action</label>
+    <select id="auditLogActionFilter">
+        <option value="ALL">All Activities</option>
+        <option value="INSERT">INSERT</option>
+        <option value="UPDATE">UPDATE</option>
+        <option value="DELETE">DELETE</option>
+    </select>
+</div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>User ID</th>
+                        <th>Action</th>
+                        <th>Table</th>
+                        <th>Record ID</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody id="auditLogTableBody">
+                    <tr>
+                        <td colspan="6">Loading records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+<!-- END AUDIT LOG PAGE -->
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="JS/supabase.js"></script>
+<script src="JS/app.js"></script>
+<script src="JS/spa.js"></script>
+<script src="JS/audit-logs.js"></script>
+</body></html>

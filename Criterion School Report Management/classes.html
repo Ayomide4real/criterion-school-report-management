@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Class Management | Criterion School</title>
+
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+  <div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+     
+<nav class="sidebar-nav">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="terms.html">Academic Terms</a>
+  <a href="classes.html" class="active">Classes</a>
+  <a href="./subjects.html">Subject Management</a>
+<a href="./students.html">Student Management</a>
+<a href="./class-subjects.html">Class Subjects</a>
+  <a href="teachers.html">Teacher Management</a>
+  <a href="submissions.html">Report Submissions</a>
+  <a href="approvals.html">Report Approval</a>
+</nav>
+
+
+      <button id="logoutButton" class="logout-button">
+        Sign Out
+      </button>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="dashboard-header">
+        <div>
+          <h1>Class Management</h1>
+          <p>Manage classes across all school sections.</p>
+        </div>
+      </header>
+
+      <!-- ADD CLASS -->
+
+      <section class="dashboard-content">
+
+        <h2>Add New Class</h2>
+
+        <form id="classForm">
+
+          <label for="className">Class Name</label>
+
+          <input
+            type="text"
+            id="className"
+            placeholder="Example: Primary 1"
+            required
+          >
+
+          <label for="classSection">School Section</label>
+
+          <select id="classSection" required>
+            <option value="">Select school section</option>
+            <option value="Nursery">Nursery</option>
+            <option value="Primary">Primary</option>
+            <option value="Secondary">Secondary</option>
+          </select>
+
+          <button type="submit" id="saveClassButton">
+            Save Class
+          </button>
+
+          <p id="classMessage"></p>
+
+        </form>
+
+      </section>
+
+      <!-- EXISTING CLASSES -->
+
+      <section class="dashboard-content">
+
+        <h2>Registered Classes</h2>
+
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Class Name</th>
+                <th>School Section</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="classesTableBody">
+              <tr>
+                <td colspan="3">Loading classes...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+        
+        <!-- EDIT CLASS FORM -->
+
+<div id="editClassSection" style="display: none;">
+
+  <h2>Edit Class</h2>
+
+  <form id="editClassForm">
+
+    <input type="hidden" id="editClassId">
+
+    <label for="editClassName">Class Name</label>
+    <input
+      type="text"
+      id="editClassName"
+      required
+    >
+
+    <label for="editClassSectionName">School Section</label>
+    <select id="editClassSectionName" required>
+      <option value="">Select Section</option>
+      <option value="Nursery">Nursery</option>
+      <option value="Primary">Primary</option>
+      <option value="Secondary">Secondary</option>
+    </select>
+
+    <button type="submit" id="updateClassButton">
+      Update Class
+    </button>
+
+    <button type="button" id="cancelClassEditButton">
+      Cancel
+    </button>
+
+    <p id="editClassMessage"></p>
+
+  </form>
+
+</div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="JS/supabase.js"></script>
+  <script src="JS/classes.js"></script>
+
+</body>
+</html>

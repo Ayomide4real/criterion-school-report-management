@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject Management | Criterion Amazing College</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="school-brand">
+      <h2>Criterion</h2>
+      <p>School Report Management</p>
+    </div>
+
+    
+<nav class="sidebar-nav">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="terms.html">Academic Terms</a>
+  <a href="classes.html">Class Management</a>
+  <a href="./subjects.html">Subject Management</a>
+<a href="./students.html">Student Management</a>
+<a href="./class-subjects.html">Class Subjects</a>
+  <a href="teachers.html">Teacher Management</a>
+  <a href="submissions.html">Report Submissions</a>
+  <a href="approvals.html">Report Approval</a>
+</nav>
+
+    <button id="logoutButton" class="logout-button">
+      Logout
+    </button>
+
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <h1>Subject Management</h1>
+        <p>Register and manage school subjects.</p>
+      </div>
+    </header>
+
+    <section class="dashboard-content">
+
+      <h2>Register New Subject</h2>
+
+      <div class="class-form">
+
+        <form id="subjectForm">
+
+          <label for="subjectName">Subject Name</label>
+
+          <input
+            type="text"
+            id="subjectName"
+            placeholder="Enter subject name"
+            required
+          >
+
+          <button type="submit" id="saveSubjectButton">
+            Save Subject
+          </button>
+
+          <p id="subjectMessage"></p>
+
+        </form>
+
+      </div>
+
+      <h2>Registered Subjects</h2>
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Subject Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="subjectsTableBody">
+            <tr>
+              <td colspan="2">Loading subjects...</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- EDIT SUBJECT FORM -->
+
+      <div id="editSubjectSection" style="display: none;">
+
+        <h2>Edit Subject</h2>
+
+        <form id="editSubjectForm">
+
+          <input type="hidden" id="editSubjectId">
+
+          <label for="editSubjectName">Subject Name</label>
+
+          <input
+            type="text"
+            id="editSubjectName"
+            required
+          >
+
+          <button type="submit" id="updateSubjectButton">
+            Update Subject
+          </button>
+
+          <button type="button" id="cancelSubjectEditButton">
+            Cancel
+          </button>
+
+          <p id="editSubjectMessage"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="JS/supabase.js"></script>
+<script src="JS/subjects.js"></script>
+
+</body>
+</html>

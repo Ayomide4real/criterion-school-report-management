@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Admin Dashboard | Criterion School</title>
+  
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+  
+  <div class="dashboard-layout">
+    
+    <aside class="sidebar">
+      <div class="school-brand">
+        <h2>Criterion</h2>
+        <p>School Report System</p>
+      </div>
+    
+<nav class="sidebar-nav">
+  <a href="dashboard.html" class="active">Dashboard</a>
+  <a href="terms.html">Academic Terms</a>
+  <a href="classes.html">Classes</a>
+  <a href="./subjects.html">Subject Management</a>
+<a href="./students.html">Student Management</a>
+<a href="./class-subjects.html">Class Subjects</a>
+  <a href="teachers.html">Teacher Management</a>
+  <a href="submissions.html">Report Submissions</a>
+  <a href="approvals.html">Report Approval</a>
+</nav>
+
+      <button id="logoutButton" class="logout-button">
+        Sign Out
+      </button>
+    </aside>
+    
+    <main class="dashboard-main">
+      
+      <header class="dashboard-header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Criterion Amazing College</p>
+        </div>
+        
+        <div class="admin-info">
+          <span id="adminName">Loading...</span>
+          <small>Administrator</small>
+        </div>
+      </header>
+      
+      <section class="welcome-section">
+        <h2>Welcome back, <span id="welcomeName">Admin</span></h2>
+        <p>Manage academic records and student reports.</p>
+      </section>
+      
+      <section class="dashboard-cards">
+        
+        <div class="dashboard-card">
+          <h3>Academic Terms</h3>
+          <p class="card-number" id="termsCount">0</p>
+        </div>
+        
+        <div class="dashboard-card">
+          <h3>Students</h3>
+          <p class="card-number" id="studentsCount">0</p>
+        </div>
+        
+        <div class="dashboard-card">
+          <h3>Classes</h3>
+          <p class="card-number" id="classesCount">0</p>
+        </div>
+        
+        <div class="dashboard-card">
+          <h3>Subjects</h3>
+          <p class="card-number" id="subjectsCount">0</p>
+        </div>
+        
+      </section>
+      
+      <section class="dashboard-content">
+        <h2>Report Management</h2>
+        <p>
+          Use the navigation menu to manage students, teachers,
+          academic terms and report submissions.
+        </p>
+      </section>
+      
+    </main>
+    
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="JS/supabase.js"></script>
+  <script src="JS/dashboard.js"></script>
+  
+</body>
+
+</html>

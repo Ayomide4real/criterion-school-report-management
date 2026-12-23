@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Subjects | Criterion Amazing College</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <h2>Criterion</h2>
+    <p>School Report System</p>
+
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="terms.html">Academic Terms</a>
+      <a href="classes.html">Classes</a>
+    <a href="./subjects.html">Subject Management</a>
+<a href="./students.html">Student Management</a>
+ <a href="./class-subjects.html">Class Subjects</a>
+      <a href="teachers.html">Teacher Management</a>
+      <a href="submissions.html">Report Submissions</a>
+      <a href="approvals.html">Report Approval</a>
+    </nav>
+
+    <button id="logoutButton">Logout</button>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <div>
+        <h1>Class Subject Management</h1>
+        <p>Assign subjects to their respective classes.</p>
+      </div>
+    </header>
+
+    <section class="form-card">
+
+      <h2>Assign Subject to Class</h2>
+
+      <form id="classSubjectForm">
+
+        <div class="form-group">
+          <label for="classSelect">Select Class</label>
+          <select id="classSelect" required>
+            <option value="">Loading classes...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="subjectSelect">Select Subject</label>
+          <select id="subjectSelect" required>
+            <option value="">Loading subjects...</option>
+          </select>
+        </div>
+
+        <button type="submit" id="saveClassSubjectButton">
+          Assign Subject
+        </button>
+
+        <p id="classSubjectMessage"></p>
+
+      </form>
+
+    </section>
+
+    <section class="table-section">
+
+      <h2>Subjects Assigned to Classes</h2>
+
+      <div class="table-container">
+
+        <table>
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>Class</th>
+              <th>Section</th>
+              <th>Subject</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="classSubjectsTableBody">
+            <tr>
+              <td colspan="5">Loading class subjects...</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="JS/supabase.js"></script>
+<script src="JS/class-subjects.js"></script>
+
+</body>
+</html>

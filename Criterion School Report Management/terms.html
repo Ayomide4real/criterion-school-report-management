@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Academic Terms | Criterion School</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+  <div class="dashboard-layout">
+
+    <aside class="sidebar">
+      <div class="school-brand">
+        <h2>Criterion</h2>
+        <p>School Report System</p>
+      </div>
+
+     
+<nav class="sidebar-nav">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="terms.html" class="active">Academic Terms</a>
+  <a href="classes.html">Classes</a>
+ <a href="./subjects.html">Subject Management</a>
+<a href="./students.html">Student Management</a>
+<a href="./class-subjects.html">Class Subjects</a>
+  <a href="teachers.html">Teacher Management</a>
+  <a href="submissions.html">Report Submissions</a>
+  <a href="approvals.html">Report Approval</a>
+</nav>
+
+
+      <button id="logoutButton" class="logout-button">
+        Sign Out
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="dashboard-header">
+        <div>
+          <h1>Academic Terms</h1>
+          <p>Manage school academic sessions and terms.</p>
+        </div>
+      </header>
+
+      <section class="dashboard-content">
+        <h2>Add Academic Term</h2>
+
+        <form id="termForm">
+
+          <label for="academicYear">Academic Year</label>
+          <input
+            type="text"
+            id="academicYear"
+            placeholder="2026/2027"
+            required
+          >
+
+       <label for="termName">Term</label>
+<select id="termName" required>
+  <option value="">Select term</option>
+  <option value="First Term">First Term</option>
+  <option value="Second Term">Second Term</option>
+  <option value="Third Term">Third Term</option>
+</select>
+
+<label for="startDate">Start Date</label>
+<input type="date" id="startDate" required>
+
+<label for="endDate">End Date</label>
+<input type="date" id="endDate" required>
+          <label for="termStatus">Status</label>
+          <select id="termStatus" required>
+            <option value="draft">Draft</option>
+            <option value="active">Active</option>
+            <option value="closed">Closed</option>
+          </select>
+
+          <button type="submit" id="saveTermButton">
+            Save Academic Term
+          </button>
+
+          <p id="termMessage"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-content">
+        <h2>Existing Academic Terms</h2>
+
+        <div class="table-container">
+          <table>
+         <thead>
+  <tr>
+    <th>Academic Year</th>
+    <th>Term</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+</thead>
+
+           <tbody id="termsTableBody">
+  <tr>
+    <td colspan="6">Loading academic terms...</td>
+  </tr>
+</tbody>
+          </table>
+        </div>
+      </section>
+      
+<!-- EDIT ACADEMIC TERM FORM -->
+
+<section class="dashboard-content" id="editTermSection" style="display: none;">
+
+  <h2>Edit Academic Term</h2>
+
+  <form id="editTermForm">
+
+    <input type="hidden" id="editTermId">
+
+    <label for="editAcademicYear">Academic Year</label>
+    <input
+      type="text"
+      id="editAcademicYear"
+      placeholder="2026/2027"
+      required
+    >
+
+    <label for="editTermName">Term</label>
+    <select id="editTermName" required>
+      <option value="First Term">First Term</option>
+      <option value="Second Term">Second Term</option>
+      <option value="Third Term">Third Term</option>
+    </select>
+
+    <label for="editStartDate">Start Date</label>
+    <input type="date" id="editStartDate" required>
+
+    <label for="editEndDate">End Date</label>
+    <input type="date" id="editEndDate" required>
+
+    <label for="editTermStatus">Status</label>
+    <select id="editTermStatus" required>
+      <option value="draft">Draft</option>
+      <option value="active">Active</option>
+      <option value="closed">Closed</option>
+    </select>
+
+    <button type="submit" id="updateTermButton">
+      Update Academic Term
+    </button>
+
+    <button type="button" id="cancelEditButton">
+      Cancel
+    </button>
+
+    <p id="editTermMessage"></p>
+
+  </form>
+
+</section>
+
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="JS/supabase.js"></script>
+  <script src="JS/terms.js"></script>
+</body>
+</html>
