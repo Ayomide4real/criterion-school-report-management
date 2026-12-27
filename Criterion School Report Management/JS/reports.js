@@ -88,6 +88,8 @@
         const termId = termSelect.value;
 
         tableBody.innerHTML = "";
+        window.currentGeneratedReports = null;
+        publishButton.disabled = true;
 
         if (!classId || !termId) {
             showMessage("Please select a class and academic term.", "error");
