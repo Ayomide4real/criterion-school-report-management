@@ -872,8 +872,6 @@
 <input id="dateOfBirth" type="date"/>
 <label for="dateAdmitted">Date Admitted</label>
 <input id="dateAdmitted" required="" type="date"/>
-<label for="parentEmail">Parent / Guardian Email</label>
-<input id="parentEmail" type="email" placeholder="Enter parent or guardian email (optional)"/>
 <label for="studentClass">Assign Class</label>
 <select id="studentClass" required="">
 <option value="">Loading classes...</option>
@@ -901,14 +899,13 @@
 <th>Full Name</th>
 <th>Gender</th>
 <th>Class</th>
-<th>Parent Email</th>
 <th>Status</th>
 <th>Actions</th>
 </tr>
 </thead>
 <tbody id="studentsTableBody">
 <tr>
-<td colspan="7">Loading students...</td>
+<td colspan="6">Loading students...</td>
 </tr>
 </tbody>
 </table>
@@ -931,8 +928,6 @@
 <input id="editDateOfBirth" type="date"/>
 <label for="editDateAdmitted">Date Admitted</label>
 <input id="editDateAdmitted" required="" type="date"/>
-<label for="editParentEmail">Parent / Guardian Email</label>
-<input id="editParentEmail" type="email" placeholder="Enter parent or guardian email (optional)"/>
 <label for="editStudentClass">Assign Class</label>
 <select id="editStudentClass" required="">
 <option value="">Loading classes...</option>
@@ -1269,10 +1264,6 @@
                 Generate Reports
             </button>
 
-            <button type="button" id="publishClassResultsButton" disabled>
-                Publish Results &amp; Notify Parents
-            </button>
-            <p class="form-help">Publishing makes approved reports available in the Parent Portal and emails each parent with a registered email address and the student's access code. Students without a valid parent email will still be published, but no email will be sent to those addresses.</p>
             <p id="reportsMessage"></p>
 
         </form>
