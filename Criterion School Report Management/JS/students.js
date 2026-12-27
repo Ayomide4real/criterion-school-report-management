@@ -85,7 +85,7 @@ async function loadClasses() {
 
 async function loadStudents() {
   studentsTableBody.innerHTML =
-    "<tr><td colspan='6'>Loading students...</td></tr>";
+    "<tr><td colspan='7'>Loading students...</td></tr>";
 
   const { data, error } = await db
     .from("students")
@@ -97,6 +97,7 @@ async function loadStudents() {
       date_of_birth,
       date_admitted,
       status,
+      parent_email,
       class_id,
       classes(class_name)
     `)
@@ -106,7 +107,7 @@ async function loadStudents() {
     console.error("Error loading students:", error);
 
     studentsTableBody.innerHTML =
-      "<tr><td colspan='6'>Unable to load students.</td></tr>";
+      "<tr><td colspan='7'>Unable to load students.</td></tr>";
 
     return;
   }
@@ -123,7 +124,7 @@ function displayStudents(students) {
 
   if (!students || students.length === 0) {
     studentsTableBody.innerHTML =
-      "<tr><td colspan='6'>No students found.</td></tr>";
+      "<tr><td colspan='7'>No students found.</td></tr>";
 
     return;
   }
@@ -143,6 +144,9 @@ function displayStudents(students) {
     const classCell = document.createElement("td");
     classCell.textContent =
       student.classes?.class_name || "Unassigned";
+
+    const emailCell = document.createElement("td");
+    emailCell.textContent = student.parent_email || "Not provided";
 
     const statusCell = document.createElement("td");
 
@@ -178,6 +182,7 @@ function displayStudents(students) {
     row.appendChild(nameCell);
     row.appendChild(genderCell);
     row.appendChild(classCell);
+    row.appendChild(emailCell);
     row.appendChild(statusCell);
     row.appendChild(actionCell);
 
@@ -208,6 +213,9 @@ studentForm.addEventListener("submit", async function (event) {
   const dateAdmitted =
     document.getElementById("dateAdmitted").value;
 
+  const parentEmail =
+    document.getElementById("parentEmail").value.trim().toLowerCase() || null;
+
   const classId =
     document.getElementById("studentClass").value;
 
@@ -230,6 +238,7 @@ studentForm.addEventListener("submit", async function (event) {
       gender: gender,
       date_of_birth: dateOfBirth,
       date_admitted: dateAdmitted,
+      parent_email: parentEmail,
       class_id: classId,
       status: status
     });
@@ -260,7 +269,8 @@ studentSearch.addEventListener("input", function () {
       student.full_name.toLowerCase().includes(searchValue) ||
       student.admission_number.toLowerCase().includes(searchValue) ||
       (student.classes?.class_name || "")
-        .toLowerCase().includes(searchValue)
+        .toLowerCase().includes(searchValue) ||
+      (student.parent_email || "").toLowerCase().includes(searchValue)
     );
   });
 
@@ -286,6 +296,9 @@ function openEditStudentForm(student) {
 
   document.getElementById("editDateAdmitted").value =
     student.date_admitted || "";
+
+  document.getElementById("editParentEmail").value =
+    student.parent_email || "";
 
   document.getElementById("editStudentClass").value =
     student.class_id || "";
@@ -329,6 +342,9 @@ editStudentForm.addEventListener("submit", async function (event) {
   const dateAdmitted =
     document.getElementById("editDateAdmitted").value;
 
+  const parentEmail =
+    document.getElementById("editParentEmail").value.trim().toLowerCase() || null;
+
   const classId =
     document.getElementById("editStudentClass").value;
 
@@ -343,6 +359,7 @@ editStudentForm.addEventListener("submit", async function (event) {
       gender: gender,
       date_of_birth: dateOfBirth,
       date_admitted: dateAdmitted,
+      parent_email: parentEmail,
       class_id: classId,
       status: status
     })
