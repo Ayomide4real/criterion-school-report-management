@@ -6,6 +6,7 @@
     const classSelect = document.getElementById("reportClass");
     const termSelect = document.getElementById("reportTerm");
     const generateButton = document.getElementById("generateReportsButton");
+    const publishButton = document.getElementById("publishClassResultsButton");
     const message = document.getElementById("reportsMessage");
     const tableBody = document.getElementById("reportsTableBody");
     const form = document.getElementById("generateReportsForm");
@@ -76,6 +77,7 @@
         });
 
         tableBody.innerHTML = "";
+        publishButton.disabled = true;
         showMessage("Select a class and academic term.");
     };
 
@@ -238,9 +240,10 @@
                 `;
             }).join("");
 
+            publishButton.disabled = false;
             showMessage(
                 "Reports generated successfully for " +
-                reportData.length + " students.",
+                reportData.length + " students. Review the summary, then publish when you are ready.",
                 "success"
             );
 
@@ -462,6 +465,68 @@
             showMessage(error.message || "Unable to load student report.", "error");
         }
     };
+
+    classSelect.addEventListener("change", function () {
+        publishButton.disabled = true;
+        tableBody.innerHTML = "";
+        showMessage("Generate reports for the selected class and term before publishing.");
+    });
+
+    termSelect.addEventListener("change", function () {
+        publishButton.disabled = true;
+        tableBody.innerHTML = "";
+        showMessage("Generate reports for the selected class and term before publishing.");
+    });
+
+    if (publishButton) {
+        publishButton.addEventListener("click", async function () {
+            const classId = classSelect.value;
+            const termId = termSelect.value;
+            const classLabel = classSelect.options[classSelect.selectedIndex]?.text || "selected class";
+            const termLabel = termSelect.options[termSelect.selectedIndex]?.text || "selected term";
+
+            if (!classId || !termId || !window.currentGeneratedReports?.length) {
+                showMessage("Generate complete reports before publishing.", "error");
+                publishButton.disabled = true;
+                return;
+            }
+
+            const confirmed = window.confirm(
+                "Publish approved reports for " + classLabel + " (" + termLabel + ")?\n\n" +
+                "Parents with valid email addresses will receive an email containing their child's access code. This action makes the reports visible in the Parent Portal."
+            );
+            if (!confirmed) return;
+
+            publishButton.disabled = true;
+            publishButton.textContent = "Publishing and sending emails...";
+            showMessage("Publishing class results and processing parent notifications...");
+
+            try {
+                const { data, error } = await db.functions.invoke("publish-class-results", {
+                    body: { class_id: classId, academic_term_id: termId }
+                });
+
+                if (error) {
+                    const detail = data?.error || error.message || "Publication failed.";
+                    throw new Error(detail);
+                }
+                if (!data?.success || !data?.published) {
+                    throw new Error(data?.error || "Publication could not be completed.");
+                }
+
+                const summary = "Published " + data.class_name + " for " + data.term + " (" + data.academic_year + "). " +
+                    data.emails_sent + " parent email(s) sent, " + data.emails_failed + " notification(s) not sent. " +
+                    data.missing_parent_email + " student(s) have no valid parent email.";
+                showMessage(summary, data.emails_failed ? "info" : "success");
+            } catch (error) {
+                console.error("Class publication error:", error);
+                showMessage(error.message || "Unable to publish class results.", "error");
+                publishButton.disabled = false;
+            } finally {
+                publishButton.textContent = "Publish Results & Notify Parents";
+            }
+        });
+    }
 
     if (form) {
         form.addEventListener("submit", function (event) {
