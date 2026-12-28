@@ -98,6 +98,16 @@
                 verifiedStudent.admission_number || "-";
 
             const classInfo = verifiedStudent.classes;
+            const isSecondary = String(classInfo?.section || "").toLowerCase() === "secondary";
+            const reportLogo = document.getElementById("parentReportLogo");
+            if (reportLogo) {
+                reportLogo.src = isSecondary
+                    ? "assets/secondary-school-logo.webp"
+                    : "assets/school-logo.png";
+                reportLogo.alt = isSecondary
+                    ? "Criterion Amazing College Secondary Section Logo"
+                    : "Criterion Amazing College Primary Section Logo";
+            }
 
             document.getElementById("parentStudentClass").textContent =
                 classInfo?.class_name || "-";
