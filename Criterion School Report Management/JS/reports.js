@@ -281,11 +281,15 @@
 
             const { data: classInfo, error: classError } = await db
                 .from("classes")
-                .select("class_name")
+                .select("class_name, section")
                 .eq("id", classId)
                 .single();
 
             if (classError) throw classError;
+
+            const reportLogo = String(classInfo.section || "").toLowerCase() === "secondary"
+                ? "assets/secondary-school-logo.webp"
+                : "assets/school-logo.png";
 
             const { data: termInfo, error: termError } = await db
                 .from("academic_terms")
@@ -387,8 +391,8 @@
 
                     <div class="report-header">
                         <img
-                            src="assets/school-logo.png"
-                            alt="Criterion Amazing College Logo"
+                            src="${reportLogo}"
+                            alt="${String(classInfo.section || "Primary").toLowerCase() === "secondary" ? "Criterion Amazing College Secondary Section Logo" : "Criterion Amazing College Primary Section Logo"}"
                             style="width: 85px; height: 85px; object-fit: contain; display: block; margin: 0 auto 10px;"
                         >
                         <h2>CRITERION AMAZING COLLEGE</h2>
