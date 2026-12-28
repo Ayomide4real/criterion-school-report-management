@@ -288,7 +288,7 @@
             if (classError) throw classError;
 
             const reportLogo = String(classInfo.section || "").toLowerCase() === "secondary"
-                ? "assets/secondary-school-logo.webp"
+                ? "assets/secondary-school-logo.svg"
                 : "assets/school-logo.png";
 
             const { data: termInfo, error: termError } = await db
