@@ -102,7 +102,7 @@
             const reportLogo = document.getElementById("parentReportLogo");
             if (reportLogo) {
                 reportLogo.src = isSecondary
-                    ? "assets/secondary-school-logo.webp"
+                    ? "assets/secondary-school-logo.svg"
                     : "assets/school-logo.png";
                 reportLogo.alt = isSecondary
                     ? "Criterion Amazing College Secondary Section Logo"
