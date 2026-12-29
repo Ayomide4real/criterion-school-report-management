@@ -1,8 +1,9 @@
 name: Criterion School Report Load Test
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - load-test-setup
   workflow_dispatch:
 
 permissions:
