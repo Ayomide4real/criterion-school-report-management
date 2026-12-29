@@ -1,0 +1,50 @@
+name: Criterion School Report Load Test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  load-test:
+    name: Initial 10-user test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Create read-only test script
+        run: |
+          cat > loadtest.js <<'EOF'
+          import http from 'k6/http';
+          import { check, sleep } from 'k6';
+
+          export const options = {
+            vus: 10,
+            duration: '1m',
+            thresholds: {
+              http_req_failed: ['rate<0.02'],
+              http_req_duration: ['p(95)<3000'],
+            },
+          };
+
+          export default function () {
+            const response = http.get(
+              'https://criterion-school-report-management.vercel.app/'
+            );
+
+            check(response, {
+              'homepage returns HTTP 200': (r) => r.status === 200,
+            });
+
+            sleep(1);
+          }
+          EOF
+
+      - name: Run initial load test
+        run: k6 run loadtest.js
